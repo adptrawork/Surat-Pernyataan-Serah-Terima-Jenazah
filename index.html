@@ -22,7 +22,7 @@
         .tab-btn.active { color: #0d6efd; border-bottom-color: #0d6efd; background: #fff; }
 
         /* --- CONTENT AREA --- */
-        .content-area { padding: 30px; }
+        .content-area { padding: 30px; position: relative; }
         .hidden { display: none !important; }
 
         /* --- BUTTONS --- */
@@ -54,12 +54,11 @@
         .form-group label { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #495057; }
         .form-control { padding: 10px 12px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; font-family: inherit; transition: 0.2s; }
         .form-control:focus { border-color: #86b7fe; outline: none; box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); }
-        .form-control:disabled { background: #e9ecef; cursor: not-allowed; }
         
         /* --- CANVAS TTD --- */
-        .sig-container { position: relative; border: 2px dashed #ced4da; background: #fff; border-radius: 8px; width: 100%; height: 180px; margin-top: 5px; }
-        canvas { width: 100%; height: 100%; cursor: crosshair; touch-action: none; border-radius: 6px; }
-        .btn-clear { position: absolute; top: 10px; right: 10px; background: #ff4d4d; color: #fff; border: none; padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; }
+        .sig-container { position: relative; border: 2px dashed #ced4da; background: #fff; border-radius: 8px; width: 100%; height: 180px; margin-top: 5px; overflow: hidden; }
+        canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
+        .btn-clear { position: absolute; top: 10px; right: 10px; background: #ff4d4d; color: #fff; border: none; padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; z-index: 10; }
         .btn-clear:hover { background: #cc0000; }
 
         /* --- PRINT VIEW STYLES --- */
@@ -75,9 +74,11 @@
         .print-signature { display: flex; justify-content: space-between; margin-top: 50px; }
         .sig-box { text-align: center; width: 45%; position: relative; }
         .sig-image { max-height: 90px; display: block; margin: 10px auto; }
-        .barcode-container { display: inline-block; text-align: center; margin-top: 10px; }
-        .barcode { height: 40px; width: 140px; background: repeating-linear-gradient(90deg, #000 0, #000 2px, transparent 2px, transparent 4px, #000 4px, #000 5px, transparent 5px, transparent 8px, #000 8px, #000 10px, transparent 10px, transparent 12px); margin: 0 auto; }
-        .barcode-text { font-size: 11px; font-family: monospace; margin-top: 4px; letter-spacing: 2px; }
+        
+        /* QR Code Styling */
+        .qr-container { display: inline-block; text-align: center; margin-top: 10px; }
+        .qr-container img { width: 80px; height: 80px; border: 1px solid #ccc; padding: 2px; }
+        .qr-text { font-size: 10px; font-family: monospace; margin-top: 4px; letter-spacing: 1px; color: #555; }
 
         /* --- PRINT MEDIA --- */
         @media print {
@@ -164,7 +165,7 @@
                             <input type="text" class="form-control" id="inputPetugas" placeholder="Contoh: Ns. Saros Tika" required>
                         </div>
                         <div class="form-group">
-                            <label>NIP Petugas (Untuk Barcode Cetak) <span style="color:red">*</span></label>
+                            <label>NIP Petugas (Untuk QR Code Cetak) <span style="color:red">*</span></label>
                             <input type="text" class="form-control" id="inputNip" placeholder="Contoh: 198001012005011002" required>
                         </div>
                     </div>
@@ -258,47 +259,63 @@
 
 <script>
     // ==========================================
-    // SAMPLE DATA (DUMMY)
+    // LOCAL STORAGE & DATA INITIALIZATION
     // ==========================================
-    let dataJenazah = [
-        {
-            id: 1717228000000,
-            tglSurat: "2026-12-01",
-            petugas: "Ns. Saros Tika",
-            nip: "198001012005011002",
-            namaPasien: "Tn. Hoposen Purba",
-            rm: "005234",
-            umur: "57 Tahun",
-            jk: "Laki-laki",
-            dokter: "dr. Duma, Sp.P",
-            alamat: "Parum, Gond. Biqu, Jaya, Blok A. No. 16",
-            hari: "Selasa",
-            waktu: "01-12-2026 / 09:10 WIB",
-            namaKeluarga: "M. Lestari",
-            // Dummy signature base64 (garis coretan hitam)
-            ttdKeluarga: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" 
+    const STORAGE_KEY = 'rsud_jenazah_data';
+    
+    // Fungsi untuk memuat data dari Local Storage
+    function loadData() {
+        const storedData = localStorage.getItem(STORAGE_KEY);
+        if (storedData) {
+            return JSON.parse(storedData);
+        } else {
+            // Jika kosong (pertama kali buka), masukkan 1 Data Sampel
+            const sampleData = [
+                {
+                    id: 1717228000000,
+                    tglSurat: "2026-12-01",
+                    petugas: "Ns. Saros Tika",
+                    nip: "198001012005011002",
+                    namaPasien: "Tn. Hoposen Purba",
+                    rm: "005234",
+                    umur: "57 Tahun",
+                    jk: "Laki-laki",
+                    dokter: "dr. Duma, Sp.P",
+                    alamat: "Parum, Gond. Biqu, Jaya, Blok A. No. 16",
+                    hari: "Selasa",
+                    waktu: "01-12-2026 / 09:10 WIB",
+                    namaKeluarga: "M. Lestari",
+                    // Dummy gambar TTD base64 kecil (berupa coretan)
+                    ttdKeluarga: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" 
+                }
+            ];
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleData));
+            return sampleData;
         }
-    ];
+    }
+
+    // Simpan ke Local Storage
+    function saveDataToStorage(data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+    }
+
+    let dataJenazah = loadData();
 
     // ==========================================
     // NAVIGASI TAB
     // ==========================================
     function showTab(tabId) {
-        // Sembunyikan semua view
         document.querySelectorAll('.content-area > div').forEach(div => div.classList.add('hidden'));
-        // Tampilkan view target
         document.getElementById(tabId).classList.remove('hidden');
         
-        // Update state tab button
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
         if(tabId === 'view-data') {
             document.getElementById('tab-data').classList.add('active');
             renderTable();
         } else if(tabId === 'view-form') {
             document.getElementById('tab-form').classList.add('active');
-        } else {
-            // Jika sedang di view print, jangan aktifkan tab manapun
-            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            // PENTING: Inisialisasi ulang Canvas saat form ditampilkan agar ukurannya pas
+            setTimeout(resizeCanvas, 50); 
         }
     }
 
@@ -362,17 +379,19 @@
         document.getElementById('inputWaktu').value = data.waktu;
         document.getElementById('inputNamaKeluarga').value = data.namaKeluarga;
 
-        // Load TTD ke canvas jika ada
-        clearSignature();
-        if(data.ttdKeluarga) {
-            const img = new Image();
-            img.onload = function() {
-                ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            }
-            img.src = data.ttdKeluarga;
-        }
-
+        // Load TTD ke canvas
         showTab('view-form');
+        setTimeout(() => {
+            resizeCanvas();
+            clearSignature();
+            if(data.ttdKeluarga) {
+                const img = new Image();
+                img.onload = function() {
+                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                }
+                img.src = data.ttdKeluarga;
+            }
+        }, 100);
     }
 
     function simpanData(e) {
@@ -381,11 +400,11 @@
         const id = document.getElementById('inputId').value;
         const ttdBase64 = canvas.toDataURL('image/png');
         
-        // Validasi TTD kosong (hanya jika tambah baru)
-        if(!id) {
+        // Cek TTD kosong
+        if(!id || (id && ttdBase64 === "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")) {
             const blank = document.createElement('canvas');
             blank.width = canvas.width; blank.height = canvas.height;
-            if (ttdBase64 === blank.toDataURL()) {
+            if (ttdBase64 === blank.toDataURL() || ttdBase64 === "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==") {
                 alert("Mohon isi tanda tangan keluarga terlebih dahulu!");
                 return;
             }
@@ -409,14 +428,13 @@
         };
 
         if (id) {
-            // Update existing
             const index = dataJenazah.findIndex(d => d.id === parseInt(id));
             dataJenazah[index] = newData;
         } else {
-            // Create new
             dataJenazah.push(newData);
         }
 
+        saveDataToStorage(dataJenazah); // Simpan ke LocalStorage
         showTab('view-data');
     }
 
@@ -426,67 +444,96 @@
     function hapusData(id) {
         if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
             dataJenazah = dataJenazah.filter(d => d.id !== id);
+            saveDataToStorage(dataJenazah); // Update LocalStorage
             renderTable();
         }
     }
 
     // ==========================================
-    // CANVAS TTD LOGIC
+    // CANVAS TTD LOGIC (PERBAIKAN)
     // ==========================================
     const canvas = document.getElementById('signatureCanvas');
     const ctx = canvas.getContext('2d');
     let isDrawing = false;
     let lastX = 0, lastY = 0;
 
-    function initCanvas() {
-        // Set resolusi canvas sesuai ukuran elemen
+    // Fungsi untuk menyesuaikan resolusi canvas dengan ukuran layar
+    function resizeCanvas() {
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
         const rect = canvas.parentElement.getBoundingClientRect();
-        canvas.width = rect.width;
-        canvas.height = rect.height;
         
+        // Simpan gambar sementara jika ada
+        const tempImage = canvas.width > 0 ? canvas.toDataURL() : null;
+        
+        canvas.width = rect.width * ratio;
+        canvas.height = rect.height * ratio;
+        
+        ctx.scale(ratio, ratio);
         ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
         ctx.strokeStyle = '#000';
+
+        // Kembalikan gambar jika sebelumnya ada
+        if(tempImage && tempImage !== "data:,") {
+            const img = new Image();
+            img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
+            img.src = tempImage;
+        }
     }
-    setTimeout(initCanvas, 200); // Init setelah render
+
+    function getPos(e) {
+        const rect = canvas.getBoundingClientRect();
+        return {
+            x: e.clientX - rect.left,
+            y: e.clientY - rect.top
+        };
+    }
 
     function startDrawing(e) {
+        e.preventDefault();
         isDrawing = true;
-        const rect = canvas.getBoundingClientRect();
-        [lastX, lastY] = [e.clientX - rect.left, e.clientY - rect.top];
+        const pos = getPos(e);
+        [lastX, lastY] = [pos.x, pos.y];
         ctx.beginPath();
         ctx.moveTo(lastX, lastY);
     }
+
     function draw(e) {
+        e.preventDefault();
         if (!isDrawing) return;
-        const rect = canvas.getBoundingClientRect();
-        ctx.lineTo(e.clientX - rect.left, e.clientY - rect.top);
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
         ctx.stroke();
-        [lastX, lastY] = [e.clientX - rect.left, e.clientY - rect.top];
+        [lastX, lastY] = [pos.x, pos.y];
     }
-    function stopDrawing() { isDrawing = false; }
 
-    canvas.addEventListener('mousedown', startDrawing);
-    canvas.addEventListener('mousemove', draw);
-    canvas.addEventListener('mouseup', stopDrawing);
-    canvas.addEventListener('mouseout', stopDrawing);
+    function stopDrawing(e) {
+        e.preventDefault();
+        isDrawing = false;
+    }
 
-    canvas.addEventListener('touchstart', (e) => { e.preventDefault(); startDrawing(e.touches[0]); });
-    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); draw(e.touches[0]); });
-    canvas.addEventListener('touchend', stopDrawing);
+    // Menggunakan PointerEvents (Mendukung Mouse & Touch sekaligus)
+    canvas.addEventListener('pointerdown', startDrawing);
+    canvas.addEventListener('pointermove', draw);
+    canvas.addEventListener('pointerup', stopDrawing);
+    canvas.addEventListener('pointerout', stopDrawing);
 
     function clearSignature() {
         ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
 
     // ==========================================
-    // CETAK SURAT (PRINT)
+    // CETAK SURAT (PRINT) - DENGAN QR CODE
     // ==========================================
     function cetakSurat(id) {
         const data = dataJenazah.find(d => d.id === id);
         if(!data) return;
 
         const tglIndo = formatTanggal(data.tglSurat);
+        
+        // Generate QR Code menggunakan API
+        const qrData = encodeURIComponent(data.nip || 'NIP Tidak Ada');
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${qrData}`;
 
         const printHtml = `
             <div class="print-kop">
@@ -506,14 +553,14 @@
                 <p>Untuk itu kami menyerahkan jenazah tersebut kepada keluarga.</p>
 
                 <div class="print-signature">
-                    <!-- TTD PETUGAS + BARCODE -->
+                    <!-- TTD PETUGAS + QR CODE -->
                     <div class="sig-box">
                         <p>Mengetahui,<br>Petugas Zaal Keperawatan</p>
                         
-                        <!-- Barcode CSS -->
-                        <div class="barcode-container">
-                            <div class="barcode"></div>
-                            <div class="barcode-text">*${data.nip}*</div>
+                        <!-- QR Code API -->
+                        <div class="qr-container">
+                            <img src="${qrUrl}" alt="QR Code NIP" crossorigin="anonymous">
+                            <div class="qr-text">${data.nip}</div>
                         </div>
                         
                         <p style="margin-top: 10px;"><b><u>${data.petugas}</u></b></p>
@@ -542,6 +589,13 @@
 
     // INIT APLIKASI
     renderTable();
+    
+    // Atur resize canvas pertama kali saat halaman dimuat
+    window.addEventListener('resize', () => {
+        if(!document.getElementById('view-form').classList.contains('hidden')){
+            resizeCanvas();
+        }
+    });
 
 </script>
 
