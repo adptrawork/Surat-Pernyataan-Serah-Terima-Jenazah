@@ -13,7 +13,7 @@
         /* --- HEADER APP --- */
         .app-header { background: #0d6efd; color: #fff; padding: 20px 30px; display: flex; justify-content: space-between; align-items: center; }
         .app-header h1 { font-size: 20px; font-weight: 600; }
-        .app-header p { font-size: 13px; opacity: 0.8; }
+        .app-header p { font-size: 13px; opacity: 0.85; }
 
         /* --- NAVIGATION TABS --- */
         .tabs { display: flex; background: #f8f9fa; border-bottom: 1px solid #dee2e6; }
@@ -26,7 +26,8 @@
         .hidden { display: none !important; }
 
         /* --- BUTTONS --- */
-        .btn { padding: 10px 16px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 5px; }
+        .btn { padding: 10px 16px; border: none; border-radius: 6px; font-size: 14px; font-weight: 600; cursor: pointer; transition: 0.2s; display: inline-flex; align-items: center; gap: 6px; }
+        .btn-sm { padding: 6px 12px; font-size: 12px; }
         .btn-primary { background: #0d6efd; color: #fff; }
         .btn-primary:hover { background: #0b5ed7; }
         .btn-success { background: #198754; color: #fff; }
@@ -39,12 +40,15 @@
         .btn-secondary:hover { background: #5c636a; }
         
         /* --- TABLE CRUD --- */
+        .table-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .table-header h2 { font-size: 18px; color: #333; }
         .table-responsive { overflow-x: auto; }
-        table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 14px; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 14px; }
         th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid #dee2e6; }
         th { background: #f8f9fa; font-weight: 600; color: #495057; }
         tr:hover { background: #f8f9fa; }
         .action-btns { display: flex; gap: 8px; }
+        .empty-state { text-align: center; color: #999; padding: 25px; }
 
         /* --- FORM STYLES --- */
         .form-section { margin-bottom: 25px; padding: 20px; background: #f8f9fa; border-radius: 8px; border: 1px solid #e9ecef; }
@@ -52,16 +56,20 @@
         .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
         .form-group { display: flex; flex-direction: column; }
         .form-group label { font-size: 13px; font-weight: 600; margin-bottom: 6px; color: #495057; }
-        .form-control { padding: 10px 12px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; font-family: inherit; transition: 0.2s; }
+        .form-hint { font-size: 12px; color: #6c757d; margin-top: 4px; }
+        .required { color: #dc3545; }
+        .form-control { padding: 10px 12px; border: 1px solid #ced4da; border-radius: 6px; font-size: 14px; font-family: inherit; transition: 0.2s; background: #fff; }
         .form-control:focus { border-color: #86b7fe; outline: none; box-shadow: 0 0 0 0.25rem rgba(13, 110, 253, 0.25); }
+        .form-actions { display: flex; gap: 10px; margin-top: 20px; }
         
         /* --- CANVAS TTD --- */
         .sig-container { position: relative; border: 2px dashed #ced4da; background: #fff; border-radius: 8px; width: 100%; height: 180px; margin-top: 5px; overflow: hidden; }
         canvas { display: block; width: 100%; height: 100%; cursor: crosshair; touch-action: none; }
-        .btn-clear { position: absolute; top: 10px; right: 10px; background: #ff4d4d; color: #fff; border: none; padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; z-index: 10; }
-        .btn-clear:hover { background: #cc0000; }
+        .btn-clear { position: absolute; top: 10px; right: 10px; background: #dc3545; color: #fff; border: none; padding: 6px 12px; font-size: 12px; border-radius: 4px; cursor: pointer; font-weight: bold; z-index: 10; }
+        .btn-clear:hover { background: #bb2d3b; }
 
         /* --- PRINT VIEW STYLES --- */
+        .btn-print-action { margin-bottom: 20px; display: flex; gap: 10px; }
         .print-paper { background: #fff; padding: 40px 50px; border: 1px solid #ccc; box-shadow: 0 0 15px rgba(0,0,0,0.1); max-width: 21cm; margin: 0 auto; min-height: 29.7cm; font-family: 'Times New Roman', Times, serif; color: #000; }
         .print-kop { text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px; margin-bottom: 25px; }
         .print-kop h3 { margin: 0; font-size: 16px; font-weight: normal; }
@@ -73,12 +81,12 @@
         .print-value { font-weight: bold; border-bottom: 1px dotted #000; flex: 1; padding-left: 5px; }
         .print-signature { display: flex; justify-content: space-between; margin-top: 50px; }
         .sig-box { text-align: center; width: 45%; position: relative; }
-        .sig-image { max-height: 90px; display: block; margin: 10px auto; }
+        .sig-image { max-height: 90px; max-width: 100%; display: block; margin: 10px auto; object-fit: contain; }
         
         /* QR Code Styling */
         .qr-container { display: inline-block; text-align: center; margin-top: 10px; }
-        .qr-container img { width: 80px; height: 80px; border: 1px solid #ccc; padding: 2px; }
-        .qr-text { font-size: 10px; font-family: monospace; margin-top: 4px; letter-spacing: 1px; color: #555; }
+        .qr-container img { width: 85px; height: 85px; border: 1px solid #ccc; padding: 2px; }
+        .qr-text { font-size: 10px; font-family: monospace; margin-top: 4px; letter-spacing: 1px; color: #333; }
 
         /* --- PRINT MEDIA --- */
         @media print {
@@ -111,20 +119,18 @@
 
     <!-- NAVIGATION TABS -->
     <div class="tabs">
-        <button class="tab-btn active" id="tab-data" onclick="showTab('view-data')">📁 Daftar Data (CRUD)</button>
-        <button class="tab-btn" id="tab-form" onclick="showTab('view-form')">📝 Form Input / Edit</button>
+        <button type="button" class="tab-btn active" id="tab-data" onclick="showTab('view-data')">📁 Daftar Data (CRUD)</button>
+        <button type="button" class="tab-btn" id="tab-form" onclick="prepareAdd()">📝 Form Input / Edit</button>
     </div>
 
     <!-- CONTENT AREA -->
     <div class="content-area">
         
-        <!-- ==========================================
-             VIEW 1: DAFTAR DATA (CRUD)
-             ========================================== -->
+        <!-- VIEW 1: DAFTAR DATA (CRUD) -->
         <div id="view-data">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2 style="font-size: 18px; color: #333;">Daftar Surat Penyerahan</h2>
-                <button class="btn btn-primary" onclick="prepareAdd()">+ Tambah Data Baru</button>
+            <div class="table-header">
+                <h2>Daftar Surat Penyerahan</h2>
+                <button type="button" class="btn btn-primary" onclick="prepareAdd()">+ Tambah Data Baru</button>
             </div>
             
             <div class="table-responsive">
@@ -139,34 +145,29 @@
                             <th>Aksi</th>
                         </tr>
                     </thead>
-                    <tbody id="tableBody">
-                        <!-- Data di-generate oleh JS -->
-                    </tbody>
+                    <tbody id="tableBody"></tbody>
                 </table>
             </div>
         </div>
 
-        <!-- ==========================================
-             VIEW 2: FORM INPUT / EDIT
-             ========================================== -->
+        <!-- VIEW 2: FORM INPUT / EDIT -->
         <div id="view-form" class="hidden">
             <form id="dataForm" onsubmit="simpanData(event)">
                 <input type="hidden" id="inputId" value="">
+                <input type="hidden" id="inputNip" value="">
                 
                 <div class="form-section">
                     <div class="form-section-title">Informasi Surat & Petugas</div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Tanggal Surat Dibuat <span style="color:red">*</span></label>
+                            <label for="inputTglSurat">Tanggal Surat Dibuat <span class="required">*</span></label>
                             <input type="date" class="form-control" id="inputTglSurat" required>
                         </div>
                         <div class="form-group">
-                            <label>Nama Petugas Zaal Keperawatan <span style="color:red">*</span></label>
-                            <input type="text" class="form-control" id="inputPetugas" placeholder="Contoh: Ns. Saros Tika" required>
-                        </div>
-                        <div class="form-group">
-                            <label>NIP Petugas (Untuk QR Code Cetak) <span style="color:red">*</span></label>
-                            <input type="text" class="form-control" id="inputNip" placeholder="Contoh: 198001012005011002" required>
+                            <label for="inputPetugas">Nama Petugas Zaal Keperawatan <span class="required">*</span></label>
+                            <input type="text" class="form-control" id="inputPetugas" list="daftarPetugas" placeholder="Ketik atau pilih nama petugas..." autocomplete="off" required>
+                            <datalist id="daftarPetugas"></datalist>
+                            <small class="form-hint" id="infoNipPetugas">NIP terisi otomatis saat memilih nama pegawai.</small>
                         </div>
                     </div>
                 </div>
@@ -175,30 +176,30 @@
                     <div class="form-section-title">Data Pasien</div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Nama Pasien <span style="color:red">*</span></label>
+                            <label for="inputNamaPasien">Nama Pasien <span class="required">*</span></label>
                             <input type="text" class="form-control" id="inputNamaPasien" required>
                         </div>
                         <div class="form-group">
-                            <label>No. Rekam Medis <span style="color:red">*</span></label>
+                            <label for="inputRM">No. Rekam Medis <span class="required">*</span></label>
                             <input type="text" class="form-control" id="inputRM" required>
                         </div>
                         <div class="form-group">
-                            <label>Umur / Tgl Lahir</label>
-                            <input type="text" class="form-control" id="inputUmur">
+                            <label for="inputUmur">Umur / Tgl Lahir</label>
+                            <input type="text" class="form-control" id="inputUmur" placeholder="Contoh: 57 Tahun">
                         </div>
                         <div class="form-group">
-                            <label>Jenis Kelamin</label>
+                            <label for="inputJK">Jenis Kelamin</label>
                             <select class="form-control" id="inputJK">
                                 <option value="Laki-laki">Laki-laki</option>
                                 <option value="Perempuan">Perempuan</option>
                             </select>
                         </div>
                         <div class="form-group">
-                            <label>Dokter Penanggung Jawab</label>
-                            <input type="text" class="form-control" id="inputDokter">
+                            <label for="inputDokter">Dokter Penanggung Jawab</label>
+                            <input type="text" class="form-control" id="inputDokter" placeholder="Contoh: dr. Duma, Sp.P">
                         </div>
                         <div class="form-group">
-                            <label>Alamat</label>
+                            <label for="inputAlamat">Alamat</label>
                             <input type="text" class="form-control" id="inputAlamat">
                         </div>
                     </div>
@@ -208,11 +209,11 @@
                     <div class="form-section-title">Waktu Meninggal</div>
                     <div class="form-grid">
                         <div class="form-group">
-                            <label>Hari</label>
+                            <label for="inputHari">Hari</label>
                             <input type="text" class="form-control" id="inputHari" placeholder="Contoh: Selasa">
                         </div>
                         <div class="form-group">
-                            <label>Tanggal & Jam</label>
+                            <label for="inputWaktu">Tanggal & Jam</label>
                             <input type="text" class="form-control" id="inputWaktu" placeholder="Contoh: 01-12-2026 / 09:10 WIB">
                         </div>
                     </div>
@@ -221,10 +222,10 @@
                 <div class="form-section">
                     <div class="form-section-title">Tanda Tangan Keluarga (Touchpad)</div>
                     <div class="form-grid">
-                        <div class="form-group">
-                            <label>Nama Keluarga Pengambil <span style="color:red">*</span></label>
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="inputNamaKeluarga">Nama Keluarga Pengambil <span class="required">*</span></label>
                             <input type="text" class="form-control" id="inputNamaKeluarga" required>
-                            <label style="margin-top: 15px;">Goreskan Tanda Tangan di Bawah:</label>
+                            <label style="margin-top: 15px;">Goreskan Tanda Tangan di Bawah <span class="required">*</span></label>
                             <div class="sig-container">
                                 <button type="button" class="btn-clear" onclick="clearSignature()">Hapus TTD</button>
                                 <canvas id="signatureCanvas"></canvas>
@@ -233,25 +234,21 @@
                     </div>
                 </div>
 
-                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <div class="form-actions">
                     <button type="submit" class="btn btn-success" style="flex: 1; justify-content: center;">💾 Simpan Data</button>
                     <button type="button" class="btn btn-secondary" onclick="showTab('view-data')">Batal</button>
                 </div>
             </form>
         </div>
 
-        <!-- ==========================================
-             VIEW 3: CETAK (PRINT)
-             ========================================== -->
+        <!-- VIEW 3: CETAK (PRINT) -->
         <div id="view-print" class="hidden">
-            <div class="btn-print-action" style="margin-bottom: 20px; display: flex; gap: 10px;">
-                <button class="btn btn-primary" onclick="window.print()">🖨️ Cetak Dokumen</button>
-                <button class="btn btn-secondary" onclick="showTab('view-data')">Kembali ke Daftar</button>
+            <div class="btn-print-action">
+                <button type="button" class="btn btn-primary" onclick="window.print()">🖨️ Cetak Dokumen</button>
+                <button type="button" class="btn btn-secondary" onclick="showTab('view-data')">Kembali ke Daftar</button>
             </div>
             
-            <div class="print-paper" id="printArea">
-                <!-- Konten Print di-generate JS -->
-            </div>
+            <div class="print-paper" id="printArea"></div>
         </div>
 
     </div>
@@ -259,47 +256,125 @@
 
 <script>
     // ==========================================
-    // LOCAL STORAGE & DATA INITIALIZATION
+    // DATA PEGAWAI (AUTOCOMPLETE)
     // ==========================================
-    const STORAGE_KEY = 'rsud_jenazah_data';
-    
-    // Fungsi untuk memuat data dari Local Storage
-    function loadData() {
-        const storedData = localStorage.getItem(STORAGE_KEY);
-        if (storedData) {
-            return JSON.parse(storedData);
+    const PETUGAS_LIST = [
+        { nama: 'Ns. Saros Tika, S.Kep', nip: '198001012005011002' },
+        { nama: 'Ns. Rina Marlina, S.Kep', nip: '198405122009032004' },
+        { nama: 'Ns. Budi Santoso, S.Kep', nip: '198709202011011001' },
+        { nama: 'Ns. Dewi Anggraini, S.Kep', nip: '199003142014022003' },
+        { nama: 'Ns. Hendra Wijaya, S.Kep', nip: '198611082010011005' }
+    ];
+
+    function initPetugasAutocomplete() {
+        const datalist = document.getElementById('daftarPetugas');
+        datalist.innerHTML = PETUGAS_LIST.map(p =>
+            `<option value="${escapeHtml(p.nama)}">${escapeHtml(p.nip)}</option>`
+        ).join('');
+    }
+
+    function syncNipFromPetugas(namaInput) {
+        const trimmed = (namaInput || '').trim().toLowerCase();
+        const found = PETUGAS_LIST.find(p => p.nama.toLowerCase() === trimmed);
+        const nipField = document.getElementById('inputNip');
+        const infoEl = document.getElementById('infoNipPetugas');
+
+        if (found) {
+            nipField.value = found.nip;
+            infoEl.textContent = `NIP terdeteksi: ${found.nip}`;
         } else {
-            // Jika kosong (pertama kali buka), masukkan 1 Data Sampel
-            const sampleData = [
-                {
-                    id: 1717228000000,
-                    tglSurat: "2026-12-01",
-                    petugas: "Ns. Saros Tika",
-                    nip: "198001012005011002",
-                    namaPasien: "Tn. Hoposen Purba",
-                    rm: "005234",
-                    umur: "57 Tahun",
-                    jk: "Laki-laki",
-                    dokter: "dr. Duma, Sp.P",
-                    alamat: "Parum, Gond. Biqu, Jaya, Blok A. No. 16",
-                    hari: "Selasa",
-                    waktu: "01-12-2026 / 09:10 WIB",
-                    namaKeluarga: "M. Lestari",
-                    // Dummy gambar TTD base64 kecil (berupa coretan)
-                    ttdKeluarga: "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==" 
-                }
-            ];
-            localStorage.setItem(STORAGE_KEY, JSON.stringify(sampleData));
-            return sampleData;
+            nipField.value = '';
+            infoEl.textContent = 'NIP terisi otomatis saat memilih nama pegawai.';
         }
     }
 
-    // Simpan ke Local Storage
+    document.getElementById('inputPetugas').addEventListener('input', function() {
+        syncNipFromPetugas(this.value);
+    });
+
+    // ==========================================
+    // KONFIGURASI & STORAGE
+    // ==========================================
+    const STORAGE_KEY = 'rsud_jenazah_data';
+
+    function createSampleSignature() {
+        const tempCanvas = document.createElement('canvas');
+        tempCanvas.width = 300;
+        tempCanvas.height = 100;
+        const tCtx = tempCanvas.getContext('2d');
+        tCtx.strokeStyle = '#000';
+        tCtx.lineWidth = 2.5;
+        tCtx.lineCap = 'round';
+        tCtx.beginPath();
+        tCtx.moveTo(40, 65);
+        tCtx.bezierCurveTo(70, 20, 90, 85, 120, 45);
+        tCtx.bezierCurveTo(145, 25, 165, 75, 230, 50);
+        tCtx.stroke();
+        return tempCanvas.toDataURL('image/png');
+    }
+
+    function loadData() {
+        try {
+            const storedData = localStorage.getItem(STORAGE_KEY);
+            if (storedData) {
+                return JSON.parse(storedData);
+            }
+        } catch (err) {
+            console.error('Gagal membaca localStorage:', err);
+        }
+
+        const sampleData = [
+            {
+                id: 1717228000000,
+                tglSurat: '2026-12-01',
+                petugas: 'Ns. Saros Tika, S.Kep',
+                nip: '198001012005011002',
+                namaPasien: 'Tn. Hoposen Purba',
+                rm: '005234',
+                umur: '57 Tahun',
+                jk: 'Laki-laki',
+                dokter: 'dr. Duma, Sp.P',
+                alamat: 'Perum. Gond. Biqu, Jaya, Blok A. No. 16',
+                hari: 'Selasa',
+                waktu: '01-12-2026 / 09:10 WIB',
+                namaKeluarga: 'M. Lestari',
+                ttdKeluarga: createSampleSignature()
+            }
+        ];
+        saveDataToStorage(sampleData);
+        return sampleData;
+    }
+
     function saveDataToStorage(data) {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (err) {
+            alert('Gagal menyimpan data ke penyimpanan browser (kapasitas penuh).');
+        }
     }
 
     let dataJenazah = loadData();
+
+    // ==========================================
+    // HELPER KEAMANAN & FORMAT
+    // ==========================================
+    function escapeHtml(text) {
+        if (text === null || text === undefined) return '';
+        return String(text)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function formatTanggal(dateString) {
+        if (!dateString) return '-';
+        const parts = dateString.split('-');
+        if (parts.length !== 3) return dateString;
+        const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
+        return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
 
     // ==========================================
     // NAVIGASI TAB
@@ -309,172 +384,72 @@
         document.getElementById(tabId).classList.remove('hidden');
         
         document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-        if(tabId === 'view-data') {
+        if (tabId === 'view-data') {
             document.getElementById('tab-data').classList.add('active');
             renderTable();
-        } else if(tabId === 'view-form') {
+        } else if (tabId === 'view-form') {
             document.getElementById('tab-form').classList.add('active');
-            // PENTING: Inisialisasi ulang Canvas saat form ditampilkan agar ukurannya pas
-            setTimeout(resizeCanvas, 50); 
+            requestAnimationFrame(resizeCanvas);
         }
     }
 
     // ==========================================
-    // RENDER TABEL (READ)
+    // CRUD: READ
     // ==========================================
     function renderTable() {
         const tbody = document.getElementById('tableBody');
-        tbody.innerHTML = '';
         
         if (dataJenazah.length === 0) {
-            tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: #999;">Belum ada data. Silakan tambah data baru.</td></tr>';
+            tbody.innerHTML = '<tr><td colspan="6" class="empty-state">Belum ada data. Silakan tambah data baru.</td></tr>';
             return;
         }
 
-        dataJenazah.forEach((data, index) => {
-            tbody.innerHTML += `
-                <tr>
-                    <td>${index + 1}</td>
-                    <td>${formatTanggal(data.tglSurat)}</td>
-                    <td><strong>${data.namaPasien}</strong></td>
-                    <td>${data.rm}</td>
-                    <td>${data.petugas}</td>
-                    <td>
-                        <div class="action-btns">
-                            <button class="btn btn-warning" onclick="prepareEdit(${data.id})" style="padding: 6px 12px; font-size: 12px;">Edit</button>
-                            <button class="btn btn-success" onclick="cetakSurat(${data.id})" style="padding: 6px 12px; font-size: 12px;">Cetak</button>
-                            <button class="btn btn-danger" onclick="hapusData(${data.id})" style="padding: 6px 12px; font-size: 12px;">Hapus</button>
-                        </div>
-                    </td>
-                </tr>
-            `;
-        });
+        tbody.innerHTML = dataJenazah.map((data, index) => `
+            <tr>
+                <td>${index + 1}</td>
+                <td>${escapeHtml(formatTanggal(data.tglSurat))}</td>
+                <td><strong>${escapeHtml(data.namaPasien)}</strong></td>
+                <td>${escapeHtml(data.rm)}</td>
+                <td>${escapeHtml(data.petugas)}</td>
+                <td>
+                    <div class="action-btns">
+                        <button type="button" class="btn btn-warning btn-sm" onclick="prepareEdit(${data.id})">Edit</button>
+                        <button type="button" class="btn btn-success btn-sm" onclick="cetakSurat(${data.id})">Cetak</button>
+                        <button type="button" class="btn btn-danger btn-sm" onclick="hapusData(${data.id})">Hapus</button>
+                    </div>
+                </td>
+            </tr>
+        `).join('');
     }
 
     // ==========================================
-    // FORM LOGIC (CREATE & UPDATE)
-    // ==========================================
-    function prepareAdd() {
-        document.getElementById('dataForm').reset();
-        document.getElementById('inputId').value = '';
-        clearSignature();
-        showTab('view-form');
-    }
-
-    function prepareEdit(id) {
-        const data = dataJenazah.find(d => d.id === id);
-        if(!data) return;
-
-        document.getElementById('inputId').value = data.id;
-        document.getElementById('inputTglSurat').value = data.tglSurat;
-        document.getElementById('inputPetugas').value = data.petugas;
-        document.getElementById('inputNip').value = data.nip;
-        document.getElementById('inputNamaPasien').value = data.namaPasien;
-        document.getElementById('inputRM').value = data.rm;
-        document.getElementById('inputUmur').value = data.umur;
-        document.getElementById('inputJK').value = data.jk;
-        document.getElementById('inputDokter').value = data.dokter;
-        document.getElementById('inputAlamat').value = data.alamat;
-        document.getElementById('inputHari').value = data.hari;
-        document.getElementById('inputWaktu').value = data.waktu;
-        document.getElementById('inputNamaKeluarga').value = data.namaKeluarga;
-
-        // Load TTD ke canvas
-        showTab('view-form');
-        setTimeout(() => {
-            resizeCanvas();
-            clearSignature();
-            if(data.ttdKeluarga) {
-                const img = new Image();
-                img.onload = function() {
-                    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-                }
-                img.src = data.ttdKeluarga;
-            }
-        }, 100);
-    }
-
-    function simpanData(e) {
-        e.preventDefault();
-        
-        const id = document.getElementById('inputId').value;
-        const ttdBase64 = canvas.toDataURL('image/png');
-        
-        // Cek TTD kosong
-        if(!id || (id && ttdBase64 === "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==")) {
-            const blank = document.createElement('canvas');
-            blank.width = canvas.width; blank.height = canvas.height;
-            if (ttdBase64 === blank.toDataURL() || ttdBase64 === "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==") {
-                alert("Mohon isi tanda tangan keluarga terlebih dahulu!");
-                return;
-            }
-        }
-
-        const newData = {
-            id: id ? parseInt(id) : Date.now(),
-            tglSurat: document.getElementById('inputTglSurat').value,
-            petugas: document.getElementById('inputPetugas').value,
-            nip: document.getElementById('inputNip').value,
-            namaPasien: document.getElementById('inputNamaPasien').value,
-            rm: document.getElementById('inputRM').value,
-            umur: document.getElementById('inputUmur').value,
-            jk: document.getElementById('inputJK').value,
-            dokter: document.getElementById('inputDokter').value,
-            alamat: document.getElementById('inputAlamat').value,
-            hari: document.getElementById('inputHari').value,
-            waktu: document.getElementById('inputWaktu').value,
-            namaKeluarga: document.getElementById('inputNamaKeluarga').value,
-            ttdKeluarga: ttdBase64
-        };
-
-        if (id) {
-            const index = dataJenazah.findIndex(d => d.id === parseInt(id));
-            dataJenazah[index] = newData;
-        } else {
-            dataJenazah.push(newData);
-        }
-
-        saveDataToStorage(dataJenazah); // Simpan ke LocalStorage
-        showTab('view-data');
-    }
-
-    // ==========================================
-    // HAPUS DATA (DELETE)
-    // ==========================================
-    function hapusData(id) {
-        if (confirm("Apakah Anda yakin ingin menghapus data ini?")) {
-            dataJenazah = dataJenazah.filter(d => d.id !== id);
-            saveDataToStorage(dataJenazah); // Update LocalStorage
-            renderTable();
-        }
-    }
-
-    // ==========================================
-    // CANVAS TTD LOGIC (PERBAIKAN)
+    // CANVAS TTD LOGIC
     // ==========================================
     const canvas = document.getElementById('signatureCanvas');
     const ctx = canvas.getContext('2d');
     let isDrawing = false;
-    let lastX = 0, lastY = 0;
+    let hasSigned = false;
+    let lastX = 0;
+    let lastY = 0;
 
-    // Fungsi untuk menyesuaikan resolusi canvas dengan ukuran layar
     function resizeCanvas() {
-        const ratio = Math.max(window.devicePixelRatio || 1, 1);
         const rect = canvas.parentElement.getBoundingClientRect();
-        
-        // Simpan gambar sementara jika ada
-        const tempImage = canvas.width > 0 ? canvas.toDataURL() : null;
+        if (rect.width === 0 || rect.height === 0) return;
+
+        const ratio = Math.max(window.devicePixelRatio || 1, 1);
+        const tempImage = hasSigned && canvas.width > 0 ? canvas.toDataURL('image/png') : null;
         
         canvas.width = rect.width * ratio;
         canvas.height = rect.height * ratio;
         
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
         ctx.scale(ratio, ratio);
         ctx.lineWidth = 2.5;
         ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
         ctx.strokeStyle = '#000';
 
-        // Kembalikan gambar jika sebelumnya ada
-        if(tempImage && tempImage !== "data:,") {
+        if (tempImage) {
             const img = new Image();
             img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
             img.src = tempImage;
@@ -492,48 +467,164 @@
     function startDrawing(e) {
         e.preventDefault();
         isDrawing = true;
+        hasSigned = true;
         const pos = getPos(e);
         [lastX, lastY] = [pos.x, pos.y];
         ctx.beginPath();
         ctx.moveTo(lastX, lastY);
+        ctx.lineTo(lastX + 0.1, lastY + 0.1);
+        ctx.stroke();
     }
 
     function draw(e) {
-        e.preventDefault();
         if (!isDrawing) return;
+        e.preventDefault();
         const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(lastX, lastY);
         ctx.lineTo(pos.x, pos.y);
         ctx.stroke();
         [lastX, lastY] = [pos.x, pos.y];
     }
 
     function stopDrawing(e) {
+        if (!isDrawing) return;
         e.preventDefault();
         isDrawing = false;
     }
 
-    // Menggunakan PointerEvents (Mendukung Mouse & Touch sekaligus)
     canvas.addEventListener('pointerdown', startDrawing);
     canvas.addEventListener('pointermove', draw);
     canvas.addEventListener('pointerup', stopDrawing);
-    canvas.addEventListener('pointerout', stopDrawing);
+    canvas.addEventListener('pointercancel', stopDrawing);
+    canvas.addEventListener('pointerleave', stopDrawing);
 
     function clearSignature() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        const rect = canvas.parentElement.getBoundingClientRect();
+        ctx.clearRect(0, 0, rect.width || canvas.width, rect.height || canvas.height);
+        hasSigned = false;
     }
 
     // ==========================================
-    // CETAK SURAT (PRINT) - DENGAN QR CODE
+    // CRUD: CREATE & UPDATE
+    // ==========================================
+    function prepareAdd() {
+        document.getElementById('dataForm').reset();
+        document.getElementById('inputId').value = '';
+        document.getElementById('inputNip').value = '';
+        document.getElementById('infoNipPetugas').textContent = 'NIP terisi otomatis saat memilih nama pegawai.';
+        document.getElementById('inputTglSurat').value = new Date().toISOString().split('T')[0];
+        hasSigned = false;
+        showTab('view-form');
+        requestAnimationFrame(() => {
+            resizeCanvas();
+            clearSignature();
+        });
+    }
+
+    function prepareEdit(id) {
+        const data = dataJenazah.find(d => d.id === id);
+        if (!data) return;
+
+        document.getElementById('inputId').value = data.id;
+        document.getElementById('inputTglSurat').value = data.tglSurat;
+        document.getElementById('inputPetugas').value = data.petugas;
+        syncNipFromPetugas(data.petugas);
+        if (!document.getElementById('inputNip').value && data.nip) {
+            document.getElementById('inputNip').value = data.nip;
+        }
+        document.getElementById('inputNamaPasien').value = data.namaPasien;
+        document.getElementById('inputRM').value = data.rm;
+        document.getElementById('inputUmur').value = data.umur;
+        document.getElementById('inputJK').value = data.jk;
+        document.getElementById('inputDokter').value = data.dokter;
+        document.getElementById('inputAlamat').value = data.alamat;
+        document.getElementById('inputHari').value = data.hari;
+        document.getElementById('inputWaktu').value = data.waktu;
+        document.getElementById('inputNamaKeluarga').value = data.namaKeluarga;
+
+        showTab('view-form');
+        requestAnimationFrame(() => {
+            resizeCanvas();
+            clearSignature();
+            if (data.ttdKeluarga) {
+                const rect = canvas.parentElement.getBoundingClientRect();
+                const img = new Image();
+                img.onload = function() {
+                    ctx.drawImage(img, 0, 0, rect.width, rect.height);
+                    hasSigned = true;
+                };
+                img.src = data.ttdKeluarga;
+            }
+        });
+    }
+
+    function simpanData(e) {
+        e.preventDefault();
+
+        if (!hasSigned) {
+            alert('Mohon isi tanda tangan keluarga terlebih dahulu!');
+            return;
+        }
+
+        const id = document.getElementById('inputId').value;
+        const petugasNama = document.getElementById('inputPetugas').value.trim();
+        syncNipFromPetugas(petugasNama);
+        const nipVal = document.getElementById('inputNip').value.trim();
+        const ttdBase64 = canvas.toDataURL('image/png');
+
+        const newData = {
+            id: id ? parseInt(id, 10) : Date.now(),
+            tglSurat: document.getElementById('inputTglSurat').value,
+            petugas: petugasNama,
+            nip: nipVal,
+            namaPasien: document.getElementById('inputNamaPasien').value.trim(),
+            rm: document.getElementById('inputRM').value.trim(),
+            umur: document.getElementById('inputUmur').value.trim(),
+            jk: document.getElementById('inputJK').value,
+            dokter: document.getElementById('inputDokter').value.trim(),
+            alamat: document.getElementById('inputAlamat').value.trim(),
+            hari: document.getElementById('inputHari').value.trim(),
+            waktu: document.getElementById('inputWaktu').value.trim(),
+            namaKeluarga: document.getElementById('inputNamaKeluarga').value.trim(),
+            ttdKeluarga: ttdBase64
+        };
+
+        if (id) {
+            const index = dataJenazah.findIndex(d => d.id === parseInt(id, 10));
+            if (index !== -1) {
+                dataJenazah[index] = newData;
+            }
+        } else {
+            dataJenazah.push(newData);
+        }
+
+        saveDataToStorage(dataJenazah);
+        showTab('view-data');
+    }
+
+    // ==========================================
+    // CRUD: DELETE
+    // ==========================================
+    function hapusData(id) {
+        if (confirm('Apakah Anda yakin ingin menghapus data ini?')) {
+            dataJenazah = dataJenazah.filter(d => d.id !== id);
+            saveDataToStorage(dataJenazah);
+            renderTable();
+        }
+    }
+
+    // ==========================================
+    // CETAK SURAT (PRINT)
     // ==========================================
     function cetakSurat(id) {
         const data = dataJenazah.find(d => d.id === id);
-        if(!data) return;
+        if (!data) return;
 
         const tglIndo = formatTanggal(data.tglSurat);
-        
-        // Generate QR Code menggunakan API
-        const qrData = encodeURIComponent(data.nip || 'NIP Tidak Ada');
-        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${qrData}`;
+        const nipText = data.nip || '-';
+        const qrPayload = `VERIFIKASI RSUD H. ABDUL MANAP | Petugas: ${data.petugas} | NIP: ${nipText}`;
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(qrPayload)}`;
 
         const printHtml = `
             <div class="print-kop">
@@ -542,35 +633,30 @@
             </div>
             
             <div class="print-body">
-                <div class="print-row"><div class="print-label">Nama</div><div class="print-colon">:</div><div class="print-value">${data.namaPasien}</div></div>
-                <div class="print-row"><div class="print-label">Umur</div><div class="print-colon">:</div><div class="print-value">${data.umur}</div></div>
-                <div class="print-row"><div class="print-label">Jenis Kelamin</div><div class="print-colon">:</div><div class="print-value">${data.jk}</div></div>
-                <div class="print-row"><div class="print-label">No. Rekam Medis</div><div class="print-colon">:</div><div class="print-value">${data.rm}</div></div>
-                <div class="print-row"><div class="print-label">Dokter</div><div class="print-colon">:</div><div class="print-value">${data.dokter}</div></div>
-                <div class="print-row"><div class="print-label">Alamat</div><div class="print-colon">:</div><div class="print-value">${data.alamat}</div></div>
+                <div class="print-row"><div class="print-label">Nama</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.namaPasien)}</div></div>
+                <div class="print-row"><div class="print-label">Umur</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.umur)}</div></div>
+                <div class="print-row"><div class="print-label">Jenis Kelamin</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.jk)}</div></div>
+                <div class="print-row"><div class="print-label">No. Rekam Medis</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.rm)}</div></div>
+                <div class="print-row"><div class="print-label">Dokter</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.dokter)}</div></div>
+                <div class="print-row"><div class="print-label">Alamat</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.alamat)}</div></div>
 
-                <p style="margin-top: 25px;">Menerangkan bahwa pasien tersebut di atas meninggal dunia di RSUD H. Abdul Manap Kota Jambi pada hari <b>${data.hari}</b>, tanggal <b>${data.waktu}</b>.</p>
+                <p style="margin-top: 25px;">Menerangkan bahwa pasien tersebut di atas meninggal dunia di RSUD H. Abdul Manap Kota Jambi pada hari <b>${escapeHtml(data.hari || '-')}</b>, tanggal <b>${escapeHtml(data.waktu || '-')}</b>.</p>
                 <p>Untuk itu kami menyerahkan jenazah tersebut kepada keluarga.</p>
 
                 <div class="print-signature">
-                    <!-- TTD PETUGAS + QR CODE -->
                     <div class="sig-box">
                         <p>Mengetahui,<br>Petugas Zaal Keperawatan</p>
-                        
-                        <!-- QR Code API -->
                         <div class="qr-container">
-                            <img src="${qrUrl}" alt="QR Code NIP" crossorigin="anonymous">
-                            <div class="qr-text">${data.nip}</div>
+                            <img src="${qrUrl}" alt="QR Code NIP" onerror="this.style.display='none'">
+                            <div class="qr-text">NIP. ${escapeHtml(nipText)}</div>
                         </div>
-                        
-                        <p style="margin-top: 10px;"><b><u>${data.petugas}</u></b></p>
+                        <p style="margin-top: 10px;"><b><u>${escapeHtml(data.petugas)}</u></b></p>
                     </div>
 
-                    <!-- TTD KELUARGA -->
                     <div class="sig-box">
-                        <p>Jambi, ${tglIndo}<br>Keluarga yang mengambil jenazah,</p>
+                        <p>Jambi, ${escapeHtml(tglIndo)}<br>Keluarga yang mengambil jenazah,</p>
                         <img src="${data.ttdKeluarga}" class="sig-image" alt="TTD Keluarga">
-                        <p><b><u>${data.namaKeluarga}</u></b></p>
+                        <p><b><u>${escapeHtml(data.namaKeluarga)}</u></b></p>
                     </div>
                 </div>
             </div>
@@ -580,23 +666,16 @@
         showTab('view-print');
     }
 
-    // HELPER: FORMAT TANGGAL
-    function formatTanggal(dateString) {
-        if(!dateString) return "-";
-        const date = new Date(dateString);
-        return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
-    }
-
+    // ==========================================
     // INIT APLIKASI
+    // ==========================================
+    initPetugasAutocomplete();
     renderTable();
-    
-    // Atur resize canvas pertama kali saat halaman dimuat
     window.addEventListener('resize', () => {
-        if(!document.getElementById('view-form').classList.contains('hidden')){
+        if (!document.getElementById('view-form').classList.contains('hidden')) {
             resizeCanvas();
         }
     });
-
 </script>
 
 </body>
