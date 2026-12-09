@@ -70,31 +70,45 @@
 
         /* --- PRINT VIEW STYLES --- */
         .btn-print-action { margin-bottom: 20px; display: flex; gap: 10px; }
-        .print-paper { background: #fff; padding: 40px 50px; border: 1px solid #ccc; box-shadow: 0 0 15px rgba(0,0,0,0.1); max-width: 21cm; margin: 0 auto; min-height: 29.7cm; font-family: 'Times New Roman', Times, serif; color: #000; }
-        .print-kop { text-align: center; border-bottom: 3px solid #000; padding-bottom: 10px; margin-bottom: 25px; }
-        .print-kop h3 { margin: 0; font-size: 16px; font-weight: normal; }
-        .print-kop h2 { margin: 5px 0 0 0; font-size: 20px; text-decoration: underline; }
+        .print-paper { background: #fff; padding: 36px 46px; border: 1px solid #ccc; box-shadow: 0 0 15px rgba(0,0,0,0.1); max-width: 21cm; margin: 0 auto; min-height: 29.7cm; font-family: 'Times New Roman', Times, serif; color: #000; }
+        
+        /* Kop Surat */
+        .print-kop { display: flex; align-items: center; gap: 18px; border-bottom: 3px solid #000; padding-bottom: 12px; margin-bottom: 6px; text-align: left; }
+        .kop-line-double { border-top: 1px solid #000; margin-bottom: 22px; }
+        .kop-logo { width: 76px; height: 76px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+        .kop-logo svg { width: 100%; height: 100%; }
+        .kop-text { flex: 1; text-align: center; }
+        .kop-text .kop-pemda { font-size: 14px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; }
+        .kop-text .kop-rs { font-size: 18px; font-weight: bold; letter-spacing: 0.5px; text-transform: uppercase; margin: 1px 0; }
+        .kop-text .kop-alamat { font-size: 11.5px; line-height: 1.35; }
+        .kop-text .kop-kontak { font-size: 11px; line-height: 1.35; }
+
+        .print-judul { text-align: center; margin-bottom: 22px; }
+        .print-judul h2 { margin: 0; font-size: 18px; text-decoration: underline; letter-spacing: 0.5px; }
+
         .print-body { font-size: 15px; line-height: 1.8; }
         .print-row { display: flex; margin-bottom: 5px; }
         .print-label { width: 160px; }
         .print-colon { width: 15px; }
         .print-value { font-weight: bold; border-bottom: 1px dotted #000; flex: 1; padding-left: 5px; }
-        .print-signature { display: flex; justify-content: space-between; margin-top: 50px; }
-        .sig-box { text-align: center; width: 45%; position: relative; }
-        .sig-image { max-height: 90px; max-width: 100%; display: block; margin: 10px auto; object-fit: contain; }
+        .print-signature { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 40px; }
+        .sig-box { text-align: center; width: 46%; position: relative; }
+        .sig-ttd-area { height: 105px; display: flex; align-items: center; justify-content: center; margin: 8px auto; }
+        .sig-image { max-height: 95px; max-width: 210px; width: auto; height: auto; display: block; margin: 0 auto; object-fit: contain; background: #fff; }
         
         /* QR Code Styling */
-        .qr-container { display: inline-block; text-align: center; margin-top: 10px; }
-        .qr-container img { width: 85px; height: 85px; border: 1px solid #ccc; padding: 2px; }
+        .qr-container { display: inline-block; text-align: center; margin-top: 8px; }
+        .qr-container img { width: 85px; height: 85px; border: 1px solid #ccc; padding: 2px; background: #fff; }
         .qr-text { font-size: 10px; font-family: monospace; margin-top: 4px; letter-spacing: 1px; color: #333; }
 
         /* --- PRINT MEDIA --- */
         @media print {
+            * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
             body { background: #fff; margin: 0; padding: 0; }
             .app-container { margin: 0; box-shadow: none; max-width: 100%; border-radius: 0; }
             .tabs, .app-header, .btn-print-action { display: none !important; }
             .content-area { padding: 0; }
-            .print-paper { box-shadow: none; border: none; padding: 0; margin: 0; min-height: auto; }
+            .print-paper { box-shadow: none; border: none; padding: 10px 20px; margin: 0; min-height: auto; }
         }
 
         /* Responsive */
@@ -103,6 +117,9 @@
             .tabs { flex-direction: column; }
             .tab-btn { text-align: left; border-bottom: 1px solid #ddd; border-left: 3px solid transparent; }
             .tab-btn.active { border-left-color: #0d6efd; border-bottom-color: #ddd; }
+            .print-kop { flex-direction: column; text-align: center; gap: 10px; }
+            .print-signature { flex-direction: column; gap: 30px; align-items: center; }
+            .sig-box { width: 100%; }
         }
     </style>
 </head>
@@ -220,7 +237,7 @@
                 </div>
 
                 <div class="form-section">
-                    <div class="form-section-title">Tanda Tangan Keluarga (Touchpad)</div>
+                    <div class="form-section-title">Tanda Tangan Keluarga (Touchpad / Mouse)</div>
                     <div class="form-grid">
                         <div class="form-group" style="grid-column: 1 / -1;">
                             <label for="inputNamaKeluarga">Nama Keluarga Pengambil <span class="required">*</span></label>
@@ -299,16 +316,18 @@
 
     function createSampleSignature() {
         const tempCanvas = document.createElement('canvas');
-        tempCanvas.width = 300;
-        tempCanvas.height = 100;
+        tempCanvas.width = 320;
+        tempCanvas.height = 110;
         const tCtx = tempCanvas.getContext('2d');
-        tCtx.strokeStyle = '#000';
+        tCtx.fillStyle = '#ffffff';
+        tCtx.fillRect(0, 0, tempCanvas.width, tempCanvas.height);
+        tCtx.strokeStyle = '#000000';
         tCtx.lineWidth = 2.5;
         tCtx.lineCap = 'round';
         tCtx.beginPath();
-        tCtx.moveTo(40, 65);
-        tCtx.bezierCurveTo(70, 20, 90, 85, 120, 45);
-        tCtx.bezierCurveTo(145, 25, 165, 75, 230, 50);
+        tCtx.moveTo(45, 70);
+        tCtx.bezierCurveTo(75, 22, 95, 90, 125, 48);
+        tCtx.bezierCurveTo(150, 28, 175, 80, 245, 52);
         tCtx.stroke();
         return tempCanvas.toDataURL('image/png');
     }
@@ -374,6 +393,18 @@
         if (parts.length !== 3) return dateString;
         const date = new Date(Number(parts[0]), Number(parts[1]) - 1, Number(parts[2]));
         return date.toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function getLogoSvg() {
+        return `
+            <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg" aria-label="Logo RSUD H. Abdul Manap">
+                <circle cx="40" cy="40" r="37" fill="#f0f7ff" stroke="#1b4d3e" stroke-width="3"/>
+                <circle cx="40" cy="40" r="31" fill="none" stroke="#1b4d3e" stroke-width="1.2"/>
+                <path d="M40 14 L58 21 V41 C58 53 50 62 40 67 C30 62 22 53 22 41 V21 Z" fill="#ffffff" stroke="#1b4d3e" stroke-width="2"/>
+                <rect x="36" y="27" width="8" height="24" rx="1.5" fill="#198754"/>
+                <rect x="28" y="35" width="24" height="8" rx="1.5" fill="#198754"/>
+            </svg>
+        `;
     }
 
     // ==========================================
@@ -454,6 +485,20 @@
             img.onload = () => ctx.drawImage(img, 0, 0, rect.width, rect.height);
             img.src = tempImage;
         }
+    }
+
+    function getSignatureWithWhiteBg() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        const width = Math.max(Math.round(rect.width), 300);
+        const height = Math.max(Math.round(rect.height), 120);
+        const exportCanvas = document.createElement('canvas');
+        exportCanvas.width = width;
+        exportCanvas.height = height;
+        const eCtx = exportCanvas.getContext('2d');
+        eCtx.fillStyle = '#ffffff';
+        eCtx.fillRect(0, 0, width, height);
+        eCtx.drawImage(canvas, 0, 0, width, height);
+        return exportCanvas.toDataURL('image/png');
     }
 
     function getPos(e) {
@@ -571,7 +616,7 @@
         const petugasNama = document.getElementById('inputPetugas').value.trim();
         syncNipFromPetugas(petugasNama);
         const nipVal = document.getElementById('inputNip').value.trim();
-        const ttdBase64 = canvas.toDataURL('image/png');
+        const ttdBase64 = getSignatureWithWhiteBg();
 
         const newData = {
             id: id ? parseInt(id, 10) : Date.now(),
@@ -625,10 +670,21 @@
         const nipText = data.nip || '-';
         const qrPayload = `VERIFIKASI RSUD H. ABDUL MANAP | Petugas: ${data.petugas} | NIP: ${nipText}`;
         const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=120x120&data=${encodeURIComponent(qrPayload)}`;
+        const ttdSrc = data.ttdKeluarga || '';
 
         const printHtml = `
             <div class="print-kop">
-                <h3>RUMAH SAKIT UMUM DAERAH H. ABDUL MANAP KOTA JAMBI</h3>
+                <div class="kop-logo">${getLogoSvg()}</div>
+                <div class="kop-text">
+                    <div class="kop-pemda">PEMERINTAH KOTA JAMBI</div>
+                    <div class="kop-rs">RSUD H. ABDUL MANAP KOTA JAMBI</div>
+                    <div class="kop-alamat">Jl. Sk. Rd. Syahbuddin Kel. Mayang Mangurai Kec. Alam Barajo Kota Jambi</div>
+                    <div class="kop-kontak">Telp. (0741) 5910190 ext. 101 | Website: rsud.jambikota.go.id</div>
+                </div>
+            </div>
+            <div class="kop-line-double"></div>
+
+            <div class="print-judul">
                 <h2>LEMBAR PENYERAHAN JENAZAH</h2>
             </div>
             
@@ -640,7 +696,7 @@
                 <div class="print-row"><div class="print-label">Dokter</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.dokter)}</div></div>
                 <div class="print-row"><div class="print-label">Alamat</div><div class="print-colon">:</div><div class="print-value">${escapeHtml(data.alamat)}</div></div>
 
-                <p style="margin-top: 25px;">Menerangkan bahwa pasien tersebut di atas meninggal dunia di RSUD H. Abdul Manap Kota Jambi pada hari <b>${escapeHtml(data.hari || '-')}</b>, tanggal <b>${escapeHtml(data.waktu || '-')}</b>.</p>
+                <p style="margin-top: 22px;">Menerangkan bahwa pasien tersebut di atas meninggal dunia di RSUD H. Abdul Manap Kota Jambi pada hari <b>${escapeHtml(data.hari || '-')}</b>, tanggal <b>${escapeHtml(data.waktu || '-')}</b>.</p>
                 <p>Untuk itu kami menyerahkan jenazah tersebut kepada keluarga.</p>
 
                 <div class="print-signature">
@@ -650,12 +706,14 @@
                             <img src="${qrUrl}" alt="QR Code NIP" onerror="this.style.display='none'">
                             <div class="qr-text">NIP. ${escapeHtml(nipText)}</div>
                         </div>
-                        <p style="margin-top: 10px;"><b><u>${escapeHtml(data.petugas)}</u></b></p>
+                        <p style="margin-top: 8px;"><b><u>${escapeHtml(data.petugas)}</u></b></p>
                     </div>
 
                     <div class="sig-box">
                         <p>Jambi, ${escapeHtml(tglIndo)}<br>Keluarga yang mengambil jenazah,</p>
-                        <img src="${data.ttdKeluarga}" class="sig-image" alt="TTD Keluarga">
+                        <div class="sig-ttd-area">
+                            ${ttdSrc ? `<img src="${ttdSrc}" class="sig-image" alt="TTD Keluarga">` : '<span>-</span>'}
+                        </div>
                         <p><b><u>${escapeHtml(data.namaKeluarga)}</u></b></p>
                     </div>
                 </div>
